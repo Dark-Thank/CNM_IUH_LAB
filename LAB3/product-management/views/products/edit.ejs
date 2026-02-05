@@ -1,0 +1,10 @@
+<h1>Edit Product</h1>
+
+<form method="POST" enctype="multipart/form-data" action="/products/edit/<%= product.id %>?_method=PUT">
+    <input name="name" value="<%= product.name %>" />
+    <input name="price" value="<%= product.price %>" />
+    <input name="quantity" value="<%= product.quantity %>" />
+    <input type="hidden" name="oldImage" value="<%= product.url_image %>" />
+    <input type="file" name="image" />
+    <button>Update</button>
+</form>

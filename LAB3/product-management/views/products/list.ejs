@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Product List</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <div class="page">
+        <div class="top-bar">
+            <h1>📦 Product Management</h1>
+            <a href="/products/create" class="btn btn-add">+ Add Product</a>
+        </div>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Product Name</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% products.forEach(p=> { %>
+                    <tr>
+                        <td>
+                            <img src="<%= p.url_image %>" class="img">
+                        </td>
+                        <td class="name">
+                            <%= p.name %>
+                        </td>
+                        <td class="price">$<%= p.price %>
+                        </td>
+                        <td class="qty">
+                            <%= p.quantity %>
+                        </td>
+                        <td class="action">
+                            <a href="/products/edit/<%= p.id %>" class="btn btn-edit">Edit</a>
+                            <form action="/products/delete/<%= p.id %>?_method=DELETE" method="POST">
+                                <button class="btn btn-delete" onclick="return confirm('Are you sure?')">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+
+</html>
